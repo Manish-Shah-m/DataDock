@@ -1,0 +1,17 @@
+# Disposable databases for integration tests (tests/integration.test.ts).
+services:
+  pg:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: test, POSTGRES_DB: it }
+    ports: ["55432:5432"]
+  mysql:
+    image: mysql:8.4
+    environment: { MYSQL_ROOT_PASSWORD: test, MYSQL_DATABASE: it }
+    ports: ["53306:3306"]
+  mariadb:
+    image: mariadb:11
+    environment: { MARIADB_ROOT_PASSWORD: test, MARIADB_DATABASE: it }
+    ports: ["53307:3306"]
+  mongo:
+    image: mongo:7
+    ports: ["57017:27017"]

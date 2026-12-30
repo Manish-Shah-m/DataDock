@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* DataDock design tokens — warm paper neutrals, graphite dark, single emerald accent. */
+:root {
+  --bg: #f4f3ee;
+  --surface: #fbfaf7;
+  --surface-2: #eeede6;
+  --surface-3: #e6e4db;
+  --border: #deddd3;
+  --border-strong: #c9c7ba;
+  --fg: #1d1c19;
+  --muted: #6d6b62;
+  --faint: #9a978b;
+  --accent: #0e7a5a;
+  --accent-hover: #0a6549;
+  --accent-fg: #ffffff;
+  --accent-soft: #dcefe6;
+  --ok: #17803d;
+  --warn: #a8660a;
+  --warn-soft: #f6e8cd;
+  --danger: #b4302a;
+  --danger-soft: #f6dcd9;
+  --ok-soft: #dcefe0;
+  --shadow: 0 1px 2px rgb(29 28 25 / 0.06), 0 8px 24px -8px rgb(29 28 25 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111110;
+  --surface: #171716;
+  --surface-2: #1e1e1c;
+  --surface-3: #272724;
+  --border: #2b2b28;
+  --border-strong: #3b3b37;
+  --fg: #ecebe5;
+  --muted: #9b9a91;
+  --faint: #6b6a63;
+  --accent: #3ec595;
+  --accent-hover: #5bd3a9;
+  --accent-fg: #07241a;
+  --accent-soft: #14352a;
+  --ok: #4cc27a;
+  --warn: #e0a043;
+  --warn-soft: #3a2c12;
+  --danger: #ef6b62;
+  --danger-soft: #3d1b19;
+  --ok-soft: #173424;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --shadow-pop: var(--shadow);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Slim scrollbars for dense data surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "calt" 0;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.dd-grid td,
+.dd-grid th {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+@keyframes dd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dd-spin {
+  animation: dd-spin 0.8s linear infinite;
+}
+
+@keyframes dd-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.dd-pulse {
+  animation: dd-pulse 1.4s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--surface-2);
+  --xy-controls-button-color: var(--fg);
+  --xy-controls-button-border-color: var(--border);
+  --xy-minimap-background-color: var(--surface);
+  --xy-edge-stroke: var(--faint);
+  --xy-edge-label-color: var(--muted);
+  --xy-attribution-background-color: transparent;
+  --xy-node-boxshadow-selected: none;
+}
+.react-flow__controls button svg {
+  fill: currentColor;
+}
